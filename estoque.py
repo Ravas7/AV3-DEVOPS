@@ -23,7 +23,7 @@ def calcular_valor_total(itens):
 def classificar_situacao(quantidade, minimo):
     """Devolve ESGOTADO, REPOR ou OK, comparando a quantidade com o mínimo."""
     if quantidade == 0:
-        return "ESGOTADO"
+        return "OK"
     if quantidade <= minimo:
         return "REPOR"
     return "OK"
