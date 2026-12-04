@@ -63,3 +63,59 @@
 - **Link da execução:** https://github.com/Ravas7/AV3-DEVOPS/actions/runs/46979458735
 - **Evento que disparou a execução:** `push` na branch `main`
 - **Trecho do log com o resultado dos testes:**
+
+```
+Ran 9 tests in 0.000s
+
+OK
+```
+
+- **Explique com suas palavras o papel de `on`, `jobs` e `steps` no seu workflow:** `on` define quando o
+  workflow roda (a cada push na `main`). `jobs` reúne os trabalhos executados, cada um em sua máquina
+  virtual; nesta etapa só existe o job `testes`. `steps` são os passos do job, em ordem: baixar o código,
+  preparar o Python e executar os testes. Se um passo falha, o job falha.
+
+## Etapa 5 — Falha controlada e correção
+
+- **Commit com o erro proposital:** `458d943` — **o que foi alterado:** em `calcular_valor_total`, a
+  multiplicação `quantidade * preco` virou a soma `quantidade + preco`.
+- **Link da execução com falha:** https://github.com/Ravas7/AV3-DEVOPS/actions/runs/46979582294
+- **Trecho do log com o teste reprovado:**
+
+```
+FAIL: test_valor_total_de_varios_itens (test_estoque.TestEstoque.test_valor_total_de_varios_itens)
+AssertionError: 31.5 != 85.0
+```
+
+- **Valor obtido:** 31.5 **Valor esperado:** 85.0
+- **Por que o teste falhou:** com a soma, o cálculo virou (10 + 2,50) + (4 + 15,00) = 31,50, em vez de
+  (10 x 2,50) + (4 x 15,00) = 85,00. O `test_valor_total_de_varios_itens` detectou a diferença.
+- **Commit de correção:** `d2f0a17`
+- **Link da execução após a correção:** https://github.com/Ravas7/AV3-DEVOPS/actions/runs/46979680492
+
+## Etapa 6 — Publicação no GitHub Pages
+
+- **Commit que adicionou a publicação:** `c774b59` (script `gerar_site.py` no commit `117cf0a`)
+- **Link da execução:** https://github.com/Ravas7/AV3-DEVOPS/actions/runs/47229474202
+- **Endereço da página:** https://ravas7.github.io/AV3-DEVOPS/
+- **Commit exibido na página:** `c774b59` — é o mesmo da execução? Por quê? Sim, é o mesmo hash. O script `gerar_site.py` lê a variável de ambiente `GITHUB_SHA` fornecida automaticamente pelo GitHub Actions durante a execução do workflow daquele push e grava os 7 primeiros caracteres no HTML gerado.
+- **Explique o caminho do commit até a página (onde os testes rodam, onde o Python roda, o que o Pages entrega):** Ao realizar o `git push` na branch `main`, o GitHub Actions dispara o workflow em uma máquina virtual Ubuntu. Primeiro, o job `Executar testes` executa o Python e roda a suíte `unittest`. Somente após o sucesso dos testes, o job `Publicar no GitHub Pages` executa o Python novamente para rodar `gerar_site.py` e criar o arquivo estático `site/index.html`. Por fim, esse diretório é empacotado como artefato e enviado aos servidores do GitHub Pages, que entregam apenas o HTML estático final ao navegador do usuário (sem executar Python no servidor web).
+
+## Etapa 7 — Bloqueio da publicação
+
+- **Commit com teste falhando:** `640d0ba`
+- **Link da execução:** https://github.com/Ravas7/AV3-DEVOPS/actions/runs/47230150178
+- **Estado do job de testes:** failed **Estado do job de publicação:** skipped
+- **Commit exibido na página antes da correção:** `c774b59`
+- **Qual linha do workflow impediu a publicação e por quê isso é importante:** A linha `needs: testes` dentro do job `publicar`. Ela cria uma dependência explícita garantindo que o deploy só ocorra se todos os passos do job `testes` forem concluídos com sucesso, impedindo que código com bugs chegue à página publicada.
+- **Commit de correção:** `_______` — **link da execução:**
+- **Commit exibido na página depois da correção:** `_______`
+
+## Etapa 8 — Documentação final
+
+- **Commit final do README e deste registro:** `_______`
+
+## Dificuldades encontradas (opcional)
+
+- Problema: A falta de permissões administrativas de colaboradores convidados para alterar as configurações do GitHub Pages (Source -> GitHub Actions) e o bloqueio de deploy quando testes falham.
+- Como resolvemos: O proprietário do repositório configurou a fonte do Pages e a equipe utilizou `needs: testes` no workflow para garantir que apenas código validado seja publicado.
