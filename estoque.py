@@ -17,7 +17,7 @@ def validar_item(item):
 def calcular_valor_total(itens):
     """Soma quantidade x preço de todos os itens, com 2 casas decimais."""
     total = sum(item["quantidade"] * item["preco"] for item in itens)
-    return round(total + 10, 2)
+    return round(total, 2)
 
 
 def classificar_situacao(quantidade, minimo):
