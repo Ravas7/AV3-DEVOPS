@@ -6,15 +6,15 @@
 ## Identificação
 
 - **Repositório:** https://github.com/Ravas7/AV3-DEVOPS
-- **Página publicada:** https://
+- **Página publicada:** https://ravas7.github.io/AV3-DEVOPS/
 - **Integrantes (nome completo — usuário do GitHub):**
-  1.
-  2.
-  3.
-  4.
-  5.
-  6.
-  7.
+  1. Pedro Ravi Lisboa Monteiro — Ravas7
+  2. Lucas Jesus de Brito Moura — LucasMoureta
+  3. Eduardo Pitas de Souza —
+  4. Igor de Jesus Bezerra —
+  5. Breno Cristhian Ferreira Martins —
+  6. Cauan Marques Santos de Santana —
+  7. Paulo Vitor Oliveira Lopes —
 
 ---
 
@@ -63,56 +63,3 @@
 - **Link da execução:** https://github.com/Ravas7/AV3-DEVOPS/actions/runs/46979458735
 - **Evento que disparou a execução:** `push` na branch `main`
 - **Trecho do log com o resultado dos testes:**
-
-```
-cole aqui as linhas "Ran ... tests" e "OK"
-```
-
-- **Explique com suas palavras o papel de `on`, `jobs` e `steps` no seu workflow:** `on` define quando o
-  workflow roda (a cada push na `main`). `jobs` reúne os trabalhos executados, cada um em sua máquina
-  virtual; nesta etapa só existe o job `testes`. `steps` são os passos do job, em ordem: baixar o código,
-  preparar o Python e executar os testes. Se um passo falha, o job falha.
-
-## Etapa 5 — Falha controlada e correção
-
-- **Commit com o erro proposital:** `458d943` — **o que foi alterado:** em `calcular_valor_total`, a
-  multiplicação `quantidade * preco` virou a soma `quantidade + preco`.
-- **Link da execução com falha:** https://github.com/Ravas7/AV3-DEVOPS/actions/runs/46979582294
-- **Trecho do log com o teste reprovado:**
-
-```
-cole aqui o FAIL e a linha AssertionError
-```
-
-- **Valor obtido:** 31.5 **Valor esperado:** 85.0
-- **Por que o teste falhou:** com a soma, o cálculo virou (10 + 2,50) + (4 + 15,00) = 31,50, em vez de
-  (10 x 2,50) + (4 x 15,00) = 85,00. O `test_valor_total_de_varios_itens` detectou a diferença.
-- **Commit de correção:** `d2f0a17`
-- **Link da execução após a correção:** https://github.com/Ravas7/AV3-DEVOPS/actions/runs/46979680492
-
-## Etapa 6 — Publicação no GitHub Pages
-
-- **Commit que adicionou a publicação:** `_______`
-- **Link da execução:**
-- **Endereço da página:**
-- **Commit exibido na página:** `_______` — é o mesmo da execução? Por quê?
-- **Explique o caminho do commit até a página (onde os testes rodam, onde o Python roda, o que o Pages entrega):**
-
-## Etapa 7 — Bloqueio da publicação
-
-- **Commit com teste falhando:** `_______`
-- **Link da execução:**
-- **Estado do job de testes:** ________ **Estado do job de publicação:** ________
-- **Commit exibido na página antes da correção:** `_______`
-- **Qual linha do workflow impediu a publicação e por quê isso é importante:**
-- **Commit de correção:** `_______` — **link da execução:**
-- **Commit exibido na página depois da correção:** `_______`
-
-## Etapa 8 — Documentação final
-
-- **Commit final do README e deste registro:** `_______`
-
-## Dificuldades encontradas (opcional)
-
-- Problema:
-- Como resolvemos:
